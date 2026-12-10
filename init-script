@@ -287,7 +287,24 @@ usb_info() {
 }
 
 
+# MediaTek: the boot mode chosen by lk is exported by the kernel;
+# 8 = KERNEL_POWER_OFF_CHARGING_BOOT, 9 = LOW_POWER_OFF_CHARGING_BOOT (KPOC)
+is_mtk_kpoc() {
+    case "$(cat /sys/class/BOOT/BOOT/boot/boot_mode 2>/dev/null)" in
+	8|9) return 0 ;;
+    esac
+    return 1
+}
+
 run_debug_session() {
+    # In MTK power-off charging mode the kernel locks the android_usb gadget
+    # to its charger function, so rndis never comes up and the session would
+    # end in a reboot (which leaves charger mode). Just carry on booting.
+    if is_mtk_kpoc; then
+	echo "########################## Debug session skipped (MTK power-off charging): $1"
+	return
+    fi
+
     CUSTOMPRODUCT=$1
     echo "########################## Debug session : $1"
     usb_setup "Mer Debug setting up (DONE_SWITCH=$DONE_SWITCH)"

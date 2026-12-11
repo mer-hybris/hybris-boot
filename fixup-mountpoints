@@ -2237,6 +2237,33 @@ case "$DEVICE" in
             "$@"
         ;;
 
+    "porridge")
+        sed -i \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/boot mmcblk0p7 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/cache mmcblk0p21 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/expdb mmcblk0p10 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/flashinfo mmcblk0p23 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/frp mmcblk0p17 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/keystore mmcblk0p14 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/lk mmcblk0p5 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/logo mmcblk0p9 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/metadata mmcblk0p19 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/nvdata mmcblk0p18 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/nvram mmcblk0p2 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/oemkeystore mmcblk0p12 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/para mmcblk0p6 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/proinfo mmcblk0p1 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/protect1 mmcblk0p3 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/protect2 mmcblk0p4 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/recovery mmcblk0p8 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/seccfg mmcblk0p11 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/secro mmcblk0p13 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/system mmcblk0p20 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/tee1 mmcblk0p15 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/tee2 mmcblk0p16 ' \
+            -e 's block/platform/mtk-msdc.0/11230000.msdc0/by-name/userdata mmcblk0p22 ' \
+            "$@"
+        ;;
     "walleye")
         sed -i \
             -e 's block/platform/soc/1da4000.ufshc/by-name/abl_a sda8 ' \
